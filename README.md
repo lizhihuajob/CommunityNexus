@@ -69,15 +69,22 @@ CommunityNexus/
 # 克隆项目
 cd CommunityNexus
 
-# 启动所有服务
-docker-compose up -d
+# 构建并启动所有服务
+docker compose up -d --build
 
 # 查看服务状态
-docker-compose ps
+docker compose ps
 
 # 查看日志
-docker-compose logs -f
+docker compose logs -f
 ```
+
+### 访问地址
+
+启动后访问：
+- **前端应用**: http://localhost:8085
+- **后端API**: http://localhost:8080
+- **数据库**: localhost:5432 (用户名: postgres, 密码: postgres)
 
 ### 手动启动（开发环境）
 
