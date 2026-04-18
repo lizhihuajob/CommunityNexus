@@ -87,9 +87,14 @@ func (s *authService) Register(ctx context.Context, req *model.RegisterRequest) 
 		Username: req.Username,
 		Password: hashedPassword,
 		Name:     req.Name,
-		Phone:    req.Phone,
-		Email:    req.Email,
 		Status:   "active",
+	}
+
+	if req.Phone != "" {
+		user.Phone = &req.Phone
+	}
+	if req.Email != "" {
+		user.Email = &req.Email
 	}
 
 	err = s.userRepo.Create(ctx, user)
