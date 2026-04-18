@@ -38,17 +38,17 @@ export interface ApiResponse<T> {
 }
 
 export const login = async (credentials: LoginRequest): Promise<LoginResponse> => {
-  const response = await api.post<ApiResponse<LoginResponse>>('/auth/login', credentials);
+  const response = await api.post('/auth/login', credentials) as unknown as ApiResponse<LoginResponse>;
   return response.data as LoginResponse;
 };
 
 export const register = async (data: RegisterRequest): Promise<User> => {
-  const response = await api.post<ApiResponse<User>>('/auth/register', data);
+  const response = await api.post('/auth/register', data) as unknown as ApiResponse<User>;
   return response.data as User;
 };
 
 export const getProfile = async (): Promise<User> => {
-  const response = await api.get<ApiResponse<User>>('/profile');
+  const response = await api.get('/profile') as unknown as ApiResponse<User>;
   return response.data as User;
 };
 
