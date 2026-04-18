@@ -15,17 +15,18 @@ type Role struct {
 }
 
 type User struct {
-	ID        uuid.UUID `json:"id" db:"id"`
-	Username  string    `json:"username" db:"username"`
-	Password  string    `json:"-" db:"password"`
-	Name      string    `json:"name" db:"name"`
-	Phone     string    `json:"phone" db:"phone"`
-	Email     string    `json:"email" db:"email"`
-	Avatar    string    `json:"avatar" db:"avatar"`
-	Status    string    `json:"status" db:"status"`
-	Roles     []string  `json:"roles,omitempty" db:"-"`
-	CreatedAt time.Time `json:"created_at" db:"created_at"`
-	UpdatedAt time.Time `json:"updated_at" db:"updated_at"`
+	ID          uuid.UUID `json:"id" db:"id"`
+	Username    string    `json:"username" db:"username"`
+	Password    string    `json:"-" db:"password"`
+	Name        string    `json:"name" db:"name"`
+	Phone       string    `json:"phone" db:"phone"`
+	Email       string    `json:"email" db:"email"`
+	Avatar      string    `json:"avatar" db:"avatar"`
+	Status      string    `json:"status" db:"status"`
+	IsSuperAdmin bool     `json:"is_super_admin" db:"is_super_admin"`
+	Roles       []string  `json:"roles,omitempty" db:"-"`
+	CreatedAt   time.Time `json:"created_at" db:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at" db:"updated_at"`
 }
 
 type Building struct {
