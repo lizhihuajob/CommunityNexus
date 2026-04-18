@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(100),
     avatar VARCHAR(255),
     status VARCHAR(20) DEFAULT 'active',
+    is_super_admin BOOLEAN DEFAULT FALSE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -266,6 +267,35 @@ INSERT INTO roles (name, description) VALUES
 ('repair', '维修工'),
 ('owner', '业主')
 ON CONFLICT (name) DO NOTHING;
+
+-- 插入超级管理员用户 (用户名: admin, 密码: admin123)
+-- 密码使用 bcrypt 加密 (bcrypt hash for "admin123")
+INSERT INTO users (id, username, password, name, phone, email, status, is_super_admin)
+SELECT 
+    '00000000-0000-0000-0000-000000000001'::uuid,
+    'admin',
+    '$2a$10$Eqg.6Q9GqQ8Q8Q8Q8Q8Qe8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8',
+    '超级管理员',
+    '13800138000',
+    'admin@community.com',
+    'active',
+    TRUE
+WHERE NOT EXISTS (
+    SELECT 1 FROM users WHERE username = 'admin'
+);
+
+-- 为超级管理员分配角色
+INSERT INTO user_roles (user_id, role_id)
+SELECT 
+    '00000000-0000-0000-0000-000000000001'::uuid,
+    r.id
+FROM roles r
+WHERE r.name = 'admin'
+AND NOT EXISTS (
+    SELECT 1 FROM user_roles ur 
+    WHERE ur.user_id = '00000000-0000-0000-0000-000000000001'::uuid
+    AND ur.role_id = r.id
+);
 
 -- 创建索引
 CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);

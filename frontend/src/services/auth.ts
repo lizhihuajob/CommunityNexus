@@ -21,6 +21,7 @@ export interface User {
   email?: string;
   avatar?: string;
   status: string;
+  is_super_admin: boolean;
   roles?: string[];
   created_at: string;
   updated_at: string;
