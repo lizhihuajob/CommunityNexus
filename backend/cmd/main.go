@@ -4,7 +4,9 @@ import (
 	"log"
 
 	"community-nexus/internal/config"
+	"community-nexus/internal/repository"
 	"community-nexus/internal/router"
+	"community-nexus/internal/service"
 	"community-nexus/pkg/database"
 	"community-nexus/pkg/jwt"
 
@@ -24,6 +26,11 @@ func main() {
 	}
 	defer database.Close()
 	log.Println("数据库连接成功")
+
+	userRepo := repository.NewUserRepository()
+	if err := service.InitSuperAdmin(userRepo); err != nil {
+		log.Printf("超级管理员初始化警告: %v", err)
+	}
 
 	r := router.SetupRouter(cfg)
 

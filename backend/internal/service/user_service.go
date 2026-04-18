@@ -141,10 +141,15 @@ func (s *userService) CreateUser(ctx context.Context, req *CreateUserRequest, op
 		Username:     req.Username,
 		Password:     hashedPassword,
 		Name:         req.Name,
-		Phone:        req.Phone,
-		Email:        req.Email,
 		Status:       status,
 		IsSuperAdmin: false,
+	}
+
+	if req.Phone != "" {
+		user.Phone = &req.Phone
+	}
+	if req.Email != "" {
+		user.Email = &req.Email
 	}
 
 	err = s.userRepo.Create(ctx, user)
@@ -207,10 +212,10 @@ func (s *userService) UpdateUser(ctx context.Context, id uuid.UUID, req *UpdateU
 		user.Name = req.Name
 	}
 	if req.Phone != "" {
-		user.Phone = req.Phone
+		user.Phone = &req.Phone
 	}
 	if req.Email != "" {
-		user.Email = req.Email
+		user.Email = &req.Email
 	}
 	if req.Status != "" {
 		user.Status = req.Status
