@@ -439,39 +439,7 @@ const Dashboard: React.FC = () => {
 
   const renderContent = () => {
     switch (selectedKey) {
-      case 'employees':
-        return (
-          <div>
-            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#1d1d1f' }}>员工管理</h2>
-              <Button 
-                type="primary" 
-                icon={<PlusOutlined />} 
-                onClick={handleCreateUser}
-                style={{
-                  background: 'linear-gradient(135deg, #007AFF 0%, #5856D6 100%)',
-                  border: 'none',
-                  borderRadius: 8
-                }}
-              >
-                添加员工
-              </Button>
-            </div>
-            <Card style={appleStyle.card}>
-              <Table 
-                columns={columns} 
-                dataSource={users} 
-                loading={loading}
-                pagination={{
-                  showSizeChanger: true,
-                  showQuickJumper: true,
-                  showTotal: (total) => `共 ${total} 条记录`
-                }}
-              />
-            </Card>
-          </div>
-        );
-      default:
+      case 'home':
         return (
           <div>
             <Row gutter={[16, 16]}>
@@ -542,6 +510,218 @@ const Dashboard: React.FC = () => {
                 </Card>
               </Col>
             </Row>
+          </div>
+        );
+      case 'employees':
+        return (
+          <div>
+            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#1d1d1f' }}>员工管理</h2>
+              <Button 
+                type="primary" 
+                icon={<PlusOutlined />} 
+                onClick={handleCreateUser}
+                style={{
+                  background: 'linear-gradient(135deg, #007AFF 0%, #5856D6 100%)',
+                  border: 'none',
+                  borderRadius: 8
+                }}
+              >
+                添加员工
+              </Button>
+            </div>
+            <Card style={appleStyle.card}>
+              <Table 
+                columns={columns} 
+                dataSource={users} 
+                loading={loading}
+                pagination={{
+                  showSizeChanger: true,
+                  showQuickJumper: true,
+                  showTotal: (total) => `共 ${total} 条记录`
+                }}
+              />
+            </Card>
+          </div>
+        );
+      case 'owners':
+        return (
+          <div>
+            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#1d1d1f' }}>业主信息管理</h2>
+              <Button 
+                type="primary" 
+                icon={<PlusOutlined />}
+                style={{
+                  background: 'linear-gradient(135deg, #007AFF 0%, #5856D6 100%)',
+                  border: 'none',
+                  borderRadius: 8
+                }}
+              >
+                添加业主
+              </Button>
+            </div>
+            <Card style={appleStyle.card}>
+              <div style={{ textAlign: 'center', padding: '60px 0', color: '#86868b' }}>
+                <div style={{ fontSize: 48, marginBottom: 16 }}>🏠</div>
+                <div style={{ fontSize: 16, fontWeight: 500 }}>业主信息管理功能</div>
+                <div style={{ fontSize: 14, marginTop: 8 }}>用于管理小区业主的基本信息、房屋信息、联系方式等</div>
+              </div>
+            </Card>
+          </div>
+        );
+      case 'fees':
+        return (
+          <div>
+            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#1d1d1f' }}>物业费管理</h2>
+              <Button 
+                type="primary" 
+                icon={<PlusOutlined />}
+                style={{
+                  background: 'linear-gradient(135deg, #007AFF 0%, #5856D6 100%)',
+                  border: 'none',
+                  borderRadius: 8
+                }}
+              >
+                生成账单
+              </Button>
+            </div>
+            <Card style={appleStyle.card}>
+              <div style={{ textAlign: 'center', padding: '60px 0', color: '#86868b' }}>
+                <div style={{ fontSize: 48, marginBottom: 16 }}>💰</div>
+                <div style={{ fontSize: 16, fontWeight: 500 }}>物业费管理功能</div>
+                <div style={{ fontSize: 14, marginTop: 8 }}>用于生成物业费账单、记录缴费情况、查询欠费信息等</div>
+              </div>
+            </Card>
+          </div>
+        );
+      case 'repairs':
+        return (
+          <div>
+            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#1d1d1f' }}>报修管理</h2>
+            </div>
+            <Card style={appleStyle.card}>
+              <div style={{ textAlign: 'center', padding: '60px 0', color: '#86868b' }}>
+                <div style={{ fontSize: 48, marginBottom: 16 }}>🔧</div>
+                <div style={{ fontSize: 16, fontWeight: 500 }}>报修管理功能</div>
+                <div style={{ fontSize: 14, marginTop: 8 }}>用于处理业主的报修申请、派单给维修人员、跟踪维修进度等</div>
+              </div>
+            </Card>
+          </div>
+        );
+      case 'complaints':
+        return (
+          <div>
+            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#1d1d1f' }}>投诉建议管理</h2>
+            </div>
+            <Card style={appleStyle.card}>
+              <div style={{ textAlign: 'center', padding: '60px 0', color: '#86868b' }}>
+                <div style={{ fontSize: 48, marginBottom: 16 }}>💬</div>
+                <div style={{ fontSize: 16, fontWeight: 500 }}>投诉建议管理功能</div>
+                <div style={{ fontSize: 14, marginTop: 8 }}>用于处理业主的投诉和建议，记录处理过程和结果</div>
+              </div>
+            </Card>
+          </div>
+        );
+      case 'visitors':
+        return (
+          <div>
+            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#1d1d1f' }}>访客登记管理</h2>
+              <Button 
+                type="primary" 
+                icon={<PlusOutlined />}
+                style={{
+                  background: 'linear-gradient(135deg, #007AFF 0%, #5856D6 100%)',
+                  border: 'none',
+                  borderRadius: 8
+                }}
+              >
+                登记访客
+              </Button>
+            </div>
+            <Card style={appleStyle.card}>
+              <div style={{ textAlign: 'center', padding: '60px 0', color: '#86868b' }}>
+                <div style={{ fontSize: 48, marginBottom: 16 }}>👥</div>
+                <div style={{ fontSize: 16, fontWeight: 500 }}>访客登记管理功能</div>
+                <div style={{ fontSize: 14, marginTop: 8 }}>用于登记访客信息、管理访问权限、记录出入时间等</div>
+              </div>
+            </Card>
+          </div>
+        );
+      case 'parking':
+        return (
+          <div>
+            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#1d1d1f' }}>车位管理</h2>
+              <Button 
+                type="primary" 
+                icon={<PlusOutlined />}
+                style={{
+                  background: 'linear-gradient(135deg, #007AFF 0%, #5856D6 100%)',
+                  border: 'none',
+                  borderRadius: 8
+                }}
+              >
+                添加车位
+              </Button>
+            </div>
+            <Card style={appleStyle.card}>
+              <div style={{ textAlign: 'center', padding: '60px 0', color: '#86868b' }}>
+                <div style={{ fontSize: 48, marginBottom: 16 }}>🚗</div>
+                <div style={{ fontSize: 16, fontWeight: 500 }}>车位管理功能</div>
+                <div style={{ fontSize: 14, marginTop: 8 }}>用于管理小区车位信息、车位分配、停车记录等</div>
+              </div>
+            </Card>
+          </div>
+        );
+      case 'notices':
+        return (
+          <div>
+            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#1d1d1f' }}>公告通知管理</h2>
+              <Button 
+                type="primary" 
+                icon={<PlusOutlined />}
+                style={{
+                  background: 'linear-gradient(135deg, #007AFF 0%, #5856D6 100%)',
+                  border: 'none',
+                  borderRadius: 8
+                }}
+              >
+                发布公告
+              </Button>
+            </div>
+            <Card style={appleStyle.card}>
+              <div style={{ textAlign: 'center', padding: '60px 0', color: '#86868b' }}>
+                <div style={{ fontSize: 48, marginBottom: 16 }}>📢</div>
+                <div style={{ fontSize: 16, fontWeight: 500 }}>公告通知管理功能</div>
+                <div style={{ fontSize: 14, marginTop: 8 }}>用于发布和管理小区公告、通知、重要事项提醒等</div>
+              </div>
+            </Card>
+          </div>
+        );
+      case 'settings':
+        return (
+          <div>
+            <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#1d1d1f', marginBottom: 16 }}>系统设置</h2>
+            <Card style={appleStyle.card}>
+              <div style={{ textAlign: 'center', padding: '60px 0', color: '#86868b' }}>
+                <div style={{ fontSize: 48, marginBottom: 16 }}>⚙️</div>
+                <div style={{ fontSize: 16, fontWeight: 500 }}>系统设置功能</div>
+                <div style={{ fontSize: 14, marginTop: 8 }}>用于管理系统参数、角色权限、个人偏好设置等</div>
+              </div>
+            </Card>
+          </div>
+        );
+      default:
+        return (
+          <div style={{ textAlign: 'center', padding: '60px 0', color: '#86868b' }}>
+            <div style={{ fontSize: 48, marginBottom: 16 }}>📄</div>
+            <div style={{ fontSize: 16, fontWeight: 500 }}>页面不存在</div>
           </div>
         );
     }
